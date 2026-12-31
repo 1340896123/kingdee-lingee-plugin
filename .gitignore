@@ -18,3 +18,7 @@ plugins/kingdee-lingee/vendor/
 # 真实环境测试报告只保存在本机
 validation/
 .test-results/
+
+# 内网浏览器会话及 Linux 凭证加密密钥
+browser-profiles/
+config.key

@@ -76,6 +76,15 @@ ZIP 默认保存在 `.local/dist/kingdee-lingee-cloud.zip`，包含环境配置�
 
 上传包使用标准插件清单和 `uv` 启动本机 MCP。账号保存插件版本，安装包在支持本机 MCP 的桌面客户端中运行；浏览器不会直接执行电脑上的服务。环境凭证保存在运行插件的电脑，更新包不包含已保存的环境或密钥。
 
+## Secure MCP Tunnel 与内网浏览器
+
+在能够通过 NetBird 访问金蝶环境的常驻主机上运行 `tunnel_stdio.py`，
+由 OpenAI 官方 tunnel-client 将标准 MCP 工具提供给 ChatGPT 网页端。
+专用入口不公开本机配置编辑功能；可选的 Chromium 模块支持打开页面、读取控件、
+截图、点击、填写、选择、键盘和 iframe 操作。浏览器交互默认关闭，必须由部署方明确启用。
+
+完整部署、认证、安全设置及测试方法请参阅 [内网 Secure MCP Tunnel 与浏览器操作](docs/secure-mcp-tunnel.md)。
+
 ## 测试
 
 ```pwsh

@@ -1,0 +1,3 @@
+# 仅在部署内网浏览器工具时安装；原有 API/MCP 桌面模式不增加浏览器依赖。
+-r requirements.txt
+playwright>=1.62,<2
