@@ -128,3 +128,14 @@ assert config['loginUser']==''' + repr("unit-user" if normal else "enhanced-logi
 print(json.dumps({'configuration_matches':True}))
 ''', child_environment)
     assert json.loads(result.stdout)["configuration_matches"]
+
+
+def test_cloud_package_connection_resolves_plugin_root(tmp_path, monkeypatch):
+    monkeypatch.setattr(runtime, "PLUGIN_ROOT", tmp_path)
+    config = {"mcpServers": {"lingee": {"command": "uv", "cwd": "${PLUGIN_ROOT}",
+              "env": {"LINGEE_ALLOW_WRITE": "false", "SAMPLE_PATH": "${PLUGIN_ROOT}/example"}}}}
+    (tmp_path / ".mcp.json").write_text(json.dumps(config), encoding="utf-8")
+    connection = runtime.plugin_connection()
+    assert connection["command"] == sys.executable
+    assert connection["cwd"] == str(tmp_path)
+    assert connection["env"]["SAMPLE_PATH"] == str(tmp_path) + "/example"

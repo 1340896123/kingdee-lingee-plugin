@@ -20,7 +20,16 @@ ENTRY_POINTS = {
 
 def plugin_connection() -> dict:
     config = json.loads((PLUGIN_ROOT / ".mcp.json").read_text(encoding="utf-8-sig"))
-    return config["mcpServers"]["lingee"]
+    connection = config["mcpServers"]["lingee"]
+    # 云端插件包使用标准 PLUGIN_ROOT 占位符，运行脚本时按实际安装目录解析。
+    root = str(PLUGIN_ROOT)
+    connection["cwd"] = connection.get("cwd", root).replace("${PLUGIN_ROOT}", root)
+    connection["env"] = {key: value.replace("${PLUGIN_ROOT}", root)
+                         for key, value in connection.get("env", {}).items()}
+    if connection["command"] == "uv":
+        # 当前脚本已经运行在 uv 创建的 Python 环境中，子脚本复用同一解释器。
+        connection["command"] = sys.executable
+    return connection
 
 
 def execution_environment(connection: dict) -> dict[str, str]:

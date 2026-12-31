@@ -60,6 +60,22 @@ pwsh -File .\scripts\import-app-build.ps1 -SourceDirectory 'D:\your-skills\app-b
 
 导入文件保留在本机，Git 默认忽略该目录。
 
+## 上传到个人 ChatGPT 账号
+
+生成轻量的私有上传包：
+
+```pwsh
+.\.venv\Scripts\python.exe .\scripts\build-cloud-package.py
+```
+
+ZIP 默认保存在 `.local/dist/kingdee-lingee-cloud.zip`，包含环境配置、增强 Token 认证、OpenAPI 查询和 app-build 运行入口。完整 app-build 资料库在本机导入；包含全部资料的版本已在上传时遇到服务器限制。
+
+包内提供 `scripts/import-app-build.ps1`。安装到桌面客户端后，使用该脚本导入自己的 app-build 源目录。
+
+在 ChatGPT 插件页面打开自己的插件，选择“编辑”，再从更多操作中选择“上传新版本”。更新已有插件时，用 `--plugin-name` 指定原插件标识，默认是 `lingee-chatgpt`。
+
+上传包使用标准插件清单和 `uv` 启动本机 MCP。账号保存插件版本，安装包在支持本机 MCP 的桌面客户端中运行；浏览器不会直接执行电脑上的服务。环境凭证保存在运行插件的电脑，更新包不包含已保存的环境或密钥。
+
 ## 测试
 
 ```pwsh
