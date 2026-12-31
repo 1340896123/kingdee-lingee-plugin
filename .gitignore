@@ -1,0 +1,20 @@
+# 本机环境、凭证和运行文件
+.venv/
+.local/
+.temp/
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite3*
+*.dpapi
+*.log
+
+# 安装时生成的本机路径，以及由用户自行导入的第三方技能资料
+plugins/kingdee-lingee/.mcp.json
+plugins/kingdee-lingee/vendor/
+
+# 真实环境测试报告只保存在本机
+validation/
+.test-results/

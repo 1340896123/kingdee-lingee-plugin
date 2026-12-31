@@ -1,0 +1,4 @@
+interface:
+  display_name: "环境配置"
+  short_description: "新增或编辑金蝶 ERP 连接，测试连接并切换当前启用的环境"
+  default_prompt: "使用 $environment-settings 打开金蝶灵基插件的环境配置，查看当前环境或修改连接信息。"

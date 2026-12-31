@@ -1,0 +1,20 @@
+{
+  "name": "lingee-local",
+  "interface": {
+      "displayName": "金蝶灵基插件"
+  },
+  "plugins": [
+    {
+      "name": "kingdee-lingee",
+      "source": {
+        "source": "local",
+        "path": "./plugins/kingdee-lingee"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

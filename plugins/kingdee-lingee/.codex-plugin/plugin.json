@@ -1,0 +1,40 @@
+{
+  "name": "kingdee-lingee",
+  "version": "1.4.0",
+  "description": "金蝶 ERP 环境配置、普通与增强 Token 认证、OpenAPI 查询和 app-build 适配。",
+  "author": {
+    "name": "1340896123"
+  },
+  "keywords": [
+    "金蝶",
+    "灵基",
+    "ERP",
+    "物料",
+    "OpenAPI",
+    "MCP"
+  ],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "金蝶灵基",
+    "shortDescription": "环境配置与增强 Token 认证",
+    "longDescription": "管理金蝶 ERP 环境，支持普通 Token、增强 Token 和自动识别认证。通过 MCP 查询 OpenAPI，并使用本机导入的 app-build 资料开展苍穹开发。连接凭证加密保存在本机。",
+    "developerName": "1340896123",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "composerIcon": "./assets/lingee.svg",
+    "logo": "./assets/lingee.svg",
+    "logoDark": "./assets/lingee.svg",
+    "brandColor": "#4654E9",
+    "defaultPrompt": [
+      "打开环境配置，新增或编辑金蝶 ERP 连接",
+      "使用苍穹应用开发技能查询当前环境中的表单",
+      "使用 app-build 查询已发布的 MCP 服务",
+      "查看当前启用的金蝶 ERP 环境和连接配置",
+      "查询 open 应用的 OpenAPI 接口目录",
+      "检查当前环境中与物料相关的接口"
+    ]
+  }
+}

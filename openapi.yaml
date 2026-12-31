@@ -1,0 +1,266 @@
+openapi: 3.1.0
+info:
+  title: 金蝶灵基接口接入
+  version: 1.1.0
+  description: 连接当前启用的金蝶 ERP 环境，实时查询接口目录并调用已配置的业务接口。
+paths:
+  /environments:
+    get:
+      summary: 查看已配置环境
+      operationId: environments_environments_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Environments Environments Get
+      x-openai-isConsequential: false
+  /interfaces:
+    get:
+      summary: 查看客户端静态接口目录
+      operationId: interfaces_interfaces_get
+      parameters:
+      - name: group
+        in: query
+        required: false
+        schema:
+          type: string
+          default: all
+          title: Group
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Interfaces Interfaces Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-openai-isConsequential: false
+  /diagnosis:
+    get:
+      summary: 检查当前配置
+      operationId: diagnosis_diagnosis_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Diagnosis Diagnosis Get
+      x-openai-isConsequential: false
+  /erp-tools:
+    get:
+      summary: 读取 ERP MCP 工具目录
+      operationId: erp_tools_erp_tools_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Erp Tools Erp Tools Get
+      x-openai-isConsequential: false
+  /erp-apis:
+    get:
+      summary: 实时查询 ERP OpenAPI 目录
+      operationId: erp_apis_erp_apis_get
+      parameters:
+      - name: appid_number
+        in: query
+        required: true
+        schema:
+          type: string
+          title: Appid Number
+      - name: page_no
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          default: 1
+          title: Page No
+      - name: page_size
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 100
+          minimum: 1
+          default: 20
+          title: Page Size
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Erp Apis Erp Apis Get
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-openai-isConsequential: false
+  /erp-call:
+    post:
+      summary: 调用 ERP MCP 工具
+      operationId: erp_call_erp_call_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ERPToolRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Erp Call Erp Call Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-openai-isConsequential: true
+  /call:
+    post:
+      summary: 调用当前环境 HTTP 接口
+      operationId: call_call_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CallRequest'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Call Call Post
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+      x-openai-isConsequential: true
+components:
+  schemas:
+    CallRequest:
+      properties:
+        method:
+          type: string
+          enum:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          title: Method
+          description: HTTP 请求方式
+        path:
+          type: string
+          title: Path
+          description: 接口路径，例如 /work/auth/bootstrap
+        query:
+          anyOf:
+          - additionalProperties:
+              type: string
+            type: object
+          - type: 'null'
+          title: Query
+        body:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - items: {}
+            type: array
+          - type: 'null'
+          title: Body
+      type: object
+      required:
+      - method
+      - path
+      title: CallRequest
+    ERPToolRequest:
+      properties:
+        name:
+          type: string
+          title: Name
+        arguments:
+          additionalProperties: true
+          type: object
+          title: Arguments
+      type: object
+      required:
+      - name
+      title: ERPToolRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError
+  securitySchemes:
+    PluginBearer:
+      type: http
+      scheme: bearer
+servers:
+- url: https://your-plugin.example.com
+security:
+- PluginBearer: []

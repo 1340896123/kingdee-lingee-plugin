@@ -1,0 +1,406 @@
+{
+  "environment_servers": [
+    {
+      "id": "lingee.kingdee",
+      "name": "生产",
+      "base_url": "https://app.lingee.com"
+    },
+    {
+      "id": "sandbox",
+      "name": "沙箱",
+      "base_url": "https://test.lingee.com"
+    },
+    {
+      "id": "devtest",
+      "name": "开发",
+      "base_url": "https://devtest.kingdee.com"
+    },
+    {
+      "id": "localwebui",
+      "name": "本地 WebUI",
+      "base_url": "http://127.0.0.1:6601"
+    },
+    {
+      "id": "sit",
+      "name": "测试 SIT",
+      "base_url": "https://kworkdev.kingdee.com"
+    },
+    {
+      "id": "kworkuat93",
+      "name": "UAT 93",
+      "base_url": "https://kworkuat.kingdee.com:93"
+    },
+    {
+      "id": "kingdeeUat",
+      "name": "金蝶 UAT",
+      "base_url": "https://itkworkuat.kingdee.com"
+    },
+    {
+      "id": "kworksit",
+      "name": "测试沙箱",
+      "base_url": "https://kworksit.kingdee.com"
+    },
+    {
+      "id": "kworkuat",
+      "name": "UAT",
+      "base_url": "https://kworkuat.kingdee.com"
+    },
+    {
+      "id": "kworkpre",
+      "name": "预发布",
+      "base_url": "https://kworkpre.test.kdgalaxy.com"
+    },
+    {
+      "id": "lingeepre",
+      "name": "灵基预发布",
+      "base_url": "https://pre.lingee.com"
+    },
+    {
+      "id": "pre2",
+      "name": "预发布 2",
+      "base_url": "https://pre2.lingee.com"
+    },
+    {
+      "id": "lingee.global",
+      "name": "海外生产",
+      "base_url": "https://app.lingeeglobal.ai"
+    },
+    {
+      "id": "lingee.global.test",
+      "name": "海外沙箱",
+      "base_url": "https://www.test.lingeeglobal.ai"
+    },
+    {
+      "id": "kingdee",
+      "name": "金蝶全员环境",
+      "base_url": "https://itkwork.kingdee.com"
+    }
+  ],
+  "auth_http_interfaces": [
+    {
+      "method": "POST",
+      "path": "/work/auth/login",
+      "purpose": "账号密码登录"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/send-login-code",
+      "purpose": "发送短信验证码"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/login-by-code",
+      "purpose": "短信验证码登录"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/user-tenants",
+      "purpose": "获取可用租户"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/oauth2/login",
+      "purpose": "OAuth 登录回调"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/switch-tenant",
+      "purpose": "切换租户"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/qrcode/generate",
+      "purpose": "生成扫码登录二维码"
+    },
+    {
+      "method": "GET",
+      "path": "/work/auth/qrcode/status?qrToken={qrToken}",
+      "purpose": "查询扫码状态"
+    },
+    {
+      "method": "GET",
+      "path": "/work/auth/rsa/publicKey",
+      "purpose": "获取密码加密公钥"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/login/mfa-verify",
+      "purpose": "验证多因素验证码"
+    },
+    {
+      "method": "POST",
+      "path": "/work/auth/login/mfa-resend",
+      "purpose": "重新发送多因素验证码"
+    },
+    {
+      "method": "GET",
+      "path": "/work/auth/tenant-token",
+      "purpose": "换取当前租户凭证"
+    },
+    {
+      "method": "GET",
+      "path": "/work/auth/bootstrap",
+      "purpose": "读取会话、版本和租户能力"
+    },
+    {
+      "method": "GET",
+      "path": "/console/api/open/user/detail",
+      "purpose": "读取租户用户信息"
+    }
+  ],
+  "work_http_interfaces": [
+    {
+      "method": "GET",
+      "path": "/work/menu/list?channel={channel}&client=desktop",
+      "purpose": "读取工作台菜单"
+    },
+    {
+      "method": "GET",
+      "path": "/work/menu/boards?client=desktop",
+      "purpose": "读取工作台菜单板块"
+    },
+    {
+      "method": "GET",
+      "path": "/work/kwork-ceo/api/ceo-workspace/version-type",
+      "purpose": "读取 CEO 工作台版本类型"
+    },
+    {
+      "method": "GET",
+      "path": "/work/tenant-config",
+      "purpose": "读取租户功能开关"
+    },
+    {
+      "method": "GET",
+      "path": "/work/showcase/projects?board={board}",
+      "purpose": "读取示例项目和会话"
+    },
+    {
+      "method": "GET",
+      "path": "/work/projects",
+      "purpose": "读取项目列表"
+    },
+    {
+      "method": "GET",
+      "path": "/work/projects/{projectId}/sessions",
+      "purpose": "读取项目会话分页"
+    },
+    {
+      "method": "POST",
+      "path": "/work/sessions/{sessionId}/rename",
+      "purpose": "重命名会话"
+    },
+    {
+      "method": "POST",
+      "path": "/work/sessions/{sessionId}/pin",
+      "purpose": "置顶或取消置顶会话"
+    },
+    {
+      "method": "POST",
+      "path": "/work/sessions/batch-delete",
+      "purpose": "批量删除会话"
+    },
+    {
+      "method": "POST",
+      "path": "/work/sessions/batch-archive",
+      "purpose": "批量归档会话"
+    },
+    {
+      "method": "GET",
+      "path": "/work/user/settings",
+      "purpose": "读取用户设置"
+    },
+    {
+      "method": "GET",
+      "path": "/work/user/entitlements",
+      "purpose": "读取用户权益"
+    },
+    {
+      "method": "GET",
+      "path": "/work/user/points",
+      "purpose": "读取积分"
+    },
+    {
+      "method": "GET",
+      "path": "/work/user/directory/batch",
+      "purpose": "批量读取人员目录"
+    },
+    {
+      "method": "GET",
+      "path": "/work/base-data/enums",
+      "purpose": "读取基础枚举"
+    },
+    {
+      "method": "GET",
+      "path": "/work/api/v1/todos/count",
+      "purpose": "读取待办数量"
+    },
+    {
+      "method": "GET",
+      "path": "/work/api/v1/notifications/stream",
+      "purpose": "通知 SSE 流"
+    },
+    {
+      "method": "GET",
+      "path": "/work/api/personal/purchase-entry",
+      "purpose": "读取个人购买入口"
+    },
+    {
+      "method": "GET",
+      "path": "/work/datacloud/sso-url",
+      "purpose": "读取数据云单点登录地址"
+    },
+    {
+      "method": "GET",
+      "path": "/work/api/v1/notifications",
+      "purpose": "读取通知"
+    },
+    {
+      "method": "GET",
+      "path": "/work/api/event-reporting/v1/token",
+      "purpose": "获取客户端埋点凭证"
+    }
+  ],
+  "discovery_http_interfaces": [
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/roles",
+      "purpose": "读取体验角色"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/config",
+      "purpose": "读取体验配置"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/user-state?clientType=PC",
+      "purpose": "读取体验用户状态"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/discovery/experience/user-state",
+      "purpose": "保存体验用户状态"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/user-expire",
+      "purpose": "读取体验到期信息"
+    },
+    {
+      "method": "POST",
+      "path": "/api/discovery/experience/contact-info",
+      "purpose": "提交体验联系信息"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/roles/{roleId}",
+      "purpose": "读取角色详情"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/roles/{roleId}/scenes",
+      "purpose": "读取角色场景"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/experience/scenes/{sceneId}",
+      "purpose": "读取场景步骤"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/growth/user/overview",
+      "purpose": "读取成长概览"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/growth/user/instances/resolve",
+      "purpose": "解析成长实例"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/growth/user/pending-reward-points",
+      "purpose": "读取待领取积分"
+    },
+    {
+      "method": "POST",
+      "path": "/api/discovery/growth/user/sign-in",
+      "purpose": "成长签到"
+    },
+    {
+      "method": "POST",
+      "path": "/api/discovery/growth/user/tasks/{taskId}/claim",
+      "purpose": "领取成长任务"
+    },
+    {
+      "method": "POST",
+      "path": "/api/discovery/growth/user/popup/close",
+      "purpose": "关闭成长弹窗"
+    },
+    {
+      "method": "GET",
+      "path": "/api/discovery/plaza/config",
+      "purpose": "读取发现广场配置"
+    }
+  ],
+  "ui_routes_related_to_erp_mcp": [
+    {
+      "method": "GET",
+      "path": "/work/sessions/{sessionId}/erp-environment",
+      "purpose": "ERP 环境页面路由"
+    },
+    {
+      "method": "GET",
+      "path": "/work/sessions/{sessionId}/managed-mcp/erp-environment",
+      "purpose": "托管 MCP 的 ERP 环境页面路由"
+    }
+  ],
+  "legacy_yunzhijia_patterns": [
+    {
+      "pattern": "/openaccess/*",
+      "auth": "appkey + signature + openToken"
+    },
+    {
+      "pattern": "/docrest/*",
+      "auth": "appkey + signature + openToken"
+    },
+    {
+      "pattern": "/openapi/*",
+      "auth": "OAuth 1.0 HMAC-SHA1 + openToken"
+    },
+    {
+      "pattern": "/msgassist/*",
+      "auth": "OAuth 1.0 HMAC-SHA1 + openToken"
+    },
+    {
+      "pattern": "/snsapi/*",
+      "auth": "OAuth 1.0 HMAC-SHA1"
+    },
+    {
+      "pattern": "/zone/*",
+      "auth": "OAuth 1.0 HMAC-SHA1 + openToken + user/network headers"
+    }
+  ],
+  "evidence": [
+    {
+      "file": "dist/renderer/windows/login.js",
+      "finding": "环境表、登录基址、Bearer 认证和登录接口"
+    },
+    {
+      "file": "dist/renderer/windows/dashboard.js",
+      "finding": "工作台、会话、租户、发现和托管 MCP 路由"
+    },
+    {
+      "file": "dist/renderer/windows/browser.js",
+      "finding": "统一请求封装和旧云之家签名规则"
+    },
+    {
+      "file": "dist/renderer/windows/devSession.js",
+      "finding": "ERP 环境配置对象要求 environment、tenantId 和 principalId"
+    }
+  ],
+  "limitations": [
+    "EXE 中未发现具体金蝶业务对象接口清单，业务接口由登录后的工作台或托管 MCP 服务按租户下发。",
+    "本清单没有读取或导出本机 Bearer token、租户凭证、Cookie、密码或验证码。",
+    "旧云之家接口需要客户端签名密钥和 openToken，不能仅凭 Lingee 登录 Bearer token 调用。"
+  ]
+}

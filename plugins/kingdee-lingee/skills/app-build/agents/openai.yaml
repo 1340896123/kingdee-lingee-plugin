@@ -1,0 +1,4 @@
+interface:
+  display_name: "苍穹应用开发"
+  short_description: "查找或开发苍穹表单、字段与插件，查询 OpenAPI 并管理 MCP 服务"
+  default_prompt: "使用 $app-build 检查当前金蝶 ERP 环境，并按我的需求查找或开发苍穹应用。"

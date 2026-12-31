@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金蝶灵基 · 环境配置</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/environments.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>金蝶灵基插件</div>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1>环境配置</h1>
+        <p>新增、编辑和切换 ERP 环境。保存后，插件随后的查询会使用当前启用的环境。</p>
+      </div>
+      <button class="primary" id="add" type="button"><span aria-hidden="true">＋</span> 新增环境</button>
+    </div>
+    <section class="panel" aria-labelledby="list-title">
+      <div class="panel-heading">
+        <h2 id="list-title">环境列表</h2>
+        <p id="current" class="current">正在加载…</p>
+      </div>
+      <div id="profiles" class="profile-list" aria-busy="true"></div>
+    </section>
+    <p id="page-status" class="message" role="status"></p>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="profile-form" autocomplete="off">
+      <header class="dialog-heading">
+        <h2 id="editor-title">新增 ERP 环境</h2>
+        <button class="icon-button" id="close" type="button" aria-label="关闭">×</button>
+      </header>
+      <div class="dialog-content">
+        <fieldset>
+          <legend>基本信息</legend>
+          <div class="form-grid">
+            <label>环境名 <span class="required">*</span><input name="name" required maxlength="80" placeholder="例如 生产环境" autofocus></label>
+            <label>环境地址 <span class="required">*</span><input name="base_url" type="url" required maxlength="2048" placeholder="https://erp.example.com/ierp"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>连接配置</legend>
+          <div class="form-grid">
+            <label>环境类型 <span class="required">*</span>
+              <select name="environment_type">
+                <option value="ai_suite">AI 套件</option>
+                <option value="lingee_bearer">灵基 Bearer</option>
+              </select>
+            </label>
+            <label data-ai>数据中心 <span class="required">*</span><input name="data_center" maxlength="256" placeholder="输入数据中心标识"></label>
+            <label data-ai>认证方式<select name="auth_mode"><option value="auto">自动识别（推荐）</option><option value="normal">普通 Token</option><option value="enhanced">增强 Token</option></select></label>
+            <label data-ai data-enhanced>增强认证用户名<input name="enhanced_username" maxlength="256" placeholder="填写 ERP 登录用户名，留空使用下面的账号"></label>
+            <label data-ai>ERP 用户账号<input name="erp_user" maxlength="256" placeholder="填写手机号、邮箱或用户名，无需用户密码"></label>
+            <label data-ai>账号类型<select name="erp_user_type"><option value="Mobile">手机号</option><option value="Email">邮箱</option><option value="UserName">用户名</option></select></label>
+            <p class="full" data-ai data-enhanced>增强认证使用 ERP 登录用户名，可能与手机号不同。账号类型仅用于普通认证。</p>
+            <label data-ai>第三方应用 ID（client_id） <span class="required">*</span><input name="client_id" maxlength="256" placeholder="输入应用 ID"></label>
+            <label data-ai>第三方应用密钥（client_secret） <span class="required">*</span><input name="client_secret" type="password" autocomplete="new-password" maxlength="8192"></label>
+            <label class="full" data-ai>网关标识（x-acgw-identity） <span class="required">*</span><input name="gateway_identity" type="password" autocomplete="new-password" maxlength="8192"></label>
+            <label class="full" data-bearer hidden>灵基 Bearer 令牌 <span class="required">*</span><input name="bearer_token" type="password" autocomplete="new-password" maxlength="8192"></label>
+          </div>
+        </fieldset>
+        <details data-ai>
+          <summary>ERP MCP 服务（选填）</summary>
+          <label>MCP 地址<input name="mcp_url" type="url" maxlength="2048" placeholder="https://erp.example.com/mcp"></label>
+          <label>连接方式<select name="mcp_transport"><option value="streamable-http">Streamable HTTP</option><option value="sse">SSE</option></select></label>
+          <label>MCP Bearer 令牌（如需）<input name="mcp_token" type="password" autocomplete="new-password" maxlength="8192"></label>
+          <p>请使用管理员提供的 MCP 服务地址。HTTP 接口与 MCP 服务分别验证。</p>
+        </details>
+        <p id="form-status" class="message" role="status"></p>
+      </div>
+      <footer class="dialog-footer">
+        <label class="check"><input name="enabled" type="checkbox"> 启用此环境</label>
+        <div class="dialog-actions">
+          <button class="quiet" id="cancel" type="button">取消</button>
+          <button class="secondary" id="probe" type="button">测试连接</button>
+          <button class="primary" id="save" type="submit">保存</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="profile-row">
+    <article class="profile-row">
+      <div class="profile-icon" aria-hidden="true"><i></i><i></i></div>
+      <div class="profile-info">
+        <h3></h3>
+        <p class="profile-url"></p>
+      </div>
+      <p class="profile-type"></p>
+      <button class="switch" type="button" role="switch" aria-checked="false">
+        <span class="switch-track" aria-hidden="true"></span><span class="switch-text"></span>
+      </button>
+      <div class="profile-actions">
+        <button class="quiet edit" type="button">编辑</button>
+        <button class="quiet delete" type="button">删除</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

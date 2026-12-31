@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "lingee": {
+      "command": "C:/path/to/kingdee-lingee-plugin/.venv/Scripts/python.exe",
+      "args": ["-u", "C:/path/to/kingdee-lingee-plugin/run.py", "mcp", "--transport", "stdio"],
+      "cwd": "C:/path/to/kingdee-lingee-plugin",
+      "env": {
+        "LINGEE_CONFIG_DB": "C:/path/to/kingdee-lingee-plugin/.local/environments.sqlite3",
+        "LINGEE_ALLOW_WRITE": "false"
+      },
+      "startup_timeout_sec": 30,
+      "tool_timeout_sec": 60
+    }
+  }
+}
