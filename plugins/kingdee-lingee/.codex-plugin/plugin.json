@@ -1,6 +1,6 @@
 {
   "name": "kingdee-lingee",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "金蝶 ERP 环境配置、普通与增强 Token 认证、OpenAPI 查询和 app-build 适配。",
   "author": {
     "name": "1340896123"

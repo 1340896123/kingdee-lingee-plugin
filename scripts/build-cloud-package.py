@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "kingdee-lingee"
 # 只打包明确列出的服务源码；数据库、缓存和真实环境报告不属于发布内容。
 SERVICE_FILES = (
-    "action_server.py", "api_inventory.json", "cloud_stdio.py", "environment_settings.py",
+    "action_server.py", "api_inventory.json", "browser_session.py", "cloud_stdio.py", "environment_settings.py",
     "environments.py", "erp_client.py", "erp_mcp.py", "manage_server.py", "openapi.yaml",
-    "requirements.txt", "requirements.lock.txt", "run.py", "server.py", "service_auth.py",
+    "requirements.txt", "requirements.lock.txt", "requirements-browser.txt", "run.py", "server.py", "service_auth.py", "tunnel_stdio.py",
 )
 IGNORED_PARTS = {".git", ".local", ".venv", ".temp", "__pycache__", ".pytest_cache", ".kd"}
 
@@ -33,6 +33,7 @@ def build(output: Path, plugin_name: str, include_app_build: bool) -> dict:
     manifest = json.loads((PLUGIN / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8"))
     # 更新已有账号插件时保留其原来的名称，显示名称继续使用“金蝶灵基”。
     manifest["name"] = plugin_name
+    manifest["repository"] = "https://github.com/1340896123/kingdee-lingee-plugin"
     manifest["interface"]["defaultPrompt"] = "打开环境配置，查看当前环境或测试增强 Token 认证。"
     manifest["interface"]["longDescription"] = (
         "在支持本机 MCP 的桌面客户端中管理金蝶 ERP 环境，支持普通 Token、增强 Token 和自动识别认证。"
@@ -43,7 +44,7 @@ def build(output: Path, plugin_name: str, include_app_build: bool) -> dict:
         "name": plugin_name, "version": manifest["version"],
         "description": manifest["description"], "author": manifest["author"],
         "keywords": manifest["keywords"],
-        "repository": "https://github.com/1340896123/kingdee-lingee-plugin",
+        "repository": manifest["repository"],
         "extensions": {"com.openai": {"interface": manifest["interface"]}},
     }
     server = {
@@ -55,6 +56,7 @@ def build(output: Path, plugin_name: str, include_app_build: bool) -> dict:
     entries: dict[str, bytes] = {}
     for name in SERVICE_FILES:
         entries[name] = (ROOT / name).read_bytes()
+    entries["docs/secure-mcp-tunnel.md"] = (ROOT / "docs/secure-mcp-tunnel.md").read_bytes()
     for directory in ("web",):
         for file in source_files(ROOT / directory):
             entries[file.relative_to(ROOT).as_posix()] = file.read_bytes()
